@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Never-Miss-a-Job AI Front Desk — Demo</title>
+<style>
+  :root{--ink:#10233b;--muted:#5b6b7f;--blue:#0b6bcb;--teal:#00a58a;--bg:#eef4fa;--card:#fff;--line:#dbe6f2;--amber:#fff4e0}
+  *{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(160deg,#eaf3fd,#f7fbff 55%,#e9faf5);color:var(--ink)}
+  .wrap{max-width:1120px;margin:0 auto;padding:28px 18px 44px}
+  .badge{display:inline-block;background:#e3f0ff;color:var(--blue);font-weight:700;font-size:13px;padding:7px 12px;border-radius:999px}
+  h1{font-size:clamp(30px,5vw,52px);line-height:1.05;margin:16px 0 10px;letter-spacing:-.02em}
+  h1 span{color:var(--blue)} .sub{font-size:18px;color:var(--muted);max-width:760px;line-height:1.55;margin:0}
+  .note{margin-top:14px;background:var(--amber);border:1px solid #f2d8a7;border-radius:12px;padding:12px 14px;font-size:14px}
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 16px}
+  .tab{border:1px solid var(--line);background:#fff;padding:12px 16px;border-radius:999px;font-weight:700;cursor:pointer;font-size:15px}
+  .tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 12px 34px rgba(16,35,59,.07)}
+  .card h2{margin:0 0 4px;font-size:20px}.card p.small{color:var(--muted);margin:0 0 16px;font-size:14px}
+  .phone{background:#0e1b2c;border-radius:26px;padding:16px;color:#fff;min-height:430px}
+  .phone .top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:12px;margin-bottom:14px}
+  .dot{width:10px;height:10px;border-radius:50%;background:#2ee6a8;display:inline-block;margin-right:7px}
+  .msg{max-width:86%;padding:11px 13px;border-radius:16px;margin:10px 0;line-height:1.45;font-size:15px;opacity:0;transform:translateY(6px);transition:.35s}
+  .msg.show{opacity:1;transform:none}
+  .caller{background:#243a55;margin-right:auto;border-bottom-left-radius:4px}
+  .ai{background:var(--blue);margin-left:auto;border-bottom-right-radius:4px}
+  .sys{background:rgba(255,255,255,.12);margin:12px auto;text-align:center;font-size:13px;max-width:92%}
+  .who{font-size:11px;text-transform:uppercase;letter-spacing:.08em;opacity:.75;margin-bottom:4px;font-weight:800}
+  .row{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .row b{text-align:right}.row span{color:var(--muted)}
+  .status{display:none;margin-top:16px;background:#e9faf5;border:1px solid #b9ecd9;color:#066b57;border-radius:14px;padding:14px;font-weight:700;line-height:1.5}
+  .status.show{display:block}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  button.primary{background:var(--blue);color:#fff;border:0;padding:13px 20px;border-radius:999px;font-weight:800;font-size:15px;cursor:pointer}
+  button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);padding:13px 18px;border-radius:999px;font-weight:700;cursor:pointer}
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+  @media(max-width:820px){.features{grid-template-columns:1fr}}
+  .feat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}.feat h3{margin:0 0 6px;font-size:16px}.feat p{margin:0;color:var(--muted);line-height:1.5;font-size:14px}
+  footer{margin-top:26px;color:var(--muted);font-size:14px;line-height:1.6}
+  a{color:var(--blue);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">Interactive demo · HVAC &amp; plumbing</span>
+  <h1>Never miss a job<br>because <span>nobody answered.</span></h1>
+  <p class="sub">An AI front desk that answers 24/7, qualifies the job, books the visit, recovers missed calls by text, and sends the owner a clean summary — built for busy home-service companies.</p>
+  <div class="note"><strong>Honest demo:</strong> RapidFlow Heating &amp; Plumbing is a fictional demo company. This page simulates the call flow a real deployment would connect to voice, SMS, calendar and CRM. No fake client results are claimed.</div>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="grid">
+    <section class="card">
+      <h2 id="scenarioTitle"></h2>
+      <p class="small" id="scenarioSub"></p>
+      <div class="phone">
+        <div class="top"><div><span class="dot"></span><strong id="phoneTitle"></strong></div><div id="clock"></div></div>
+        <div id="transcript"></div>
+      </div>
+      <div class="actions">
+        <button class="primary" id="playBtn">▶ Play this scenario</button>
+        <button class="ghost" id="resetBtn">Reset</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Owner view</h2>
+      <p class="small">What dispatch receives — no voicemail to chase, no details lost.</p>
+      <div id="owner"></div>
+      <div class="status" id="status"></div>
+      <div class="features" style="grid-template-columns:1fr">
+        <div class="feat"><h3>What this proves</h3><p>Call answering, job qualification, urgency handling, appointment booking, missed-call text-back, and owner notification — in one flow.</p></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="features">
+    <div class="feat"><h3>☎️ Answers every call</h3><p>Nights, weekends and peak-season surges — callers reach a helpful voice instead of voicemail.</p></div>
+    <div class="feat"><h3>📅 Books the job</h3><p>Collects name, phone, address, job type and urgency, then offers real available slots.</p></div>
+    <div class="feat"><h3>💬 Recovers missed calls</h3><p>Instant text-back turns a missed call into a conversation — and often into a booked visit.</p></div>
+  </div>
+
+  <footer>
+    Built by <strong>Rutvik Thummar</strong> — AI Front Desk Developer for HVAC &amp; Plumbing.<br>
+    Founding pilot available for the first 3 companies. <a href="https://www.upwork.com/freelancers/~01949c6bbb8f21609c">View Upwork profile</a>
+  </footer>
+</div>
+
+<script>
+const scenarios = [
+  {
+    id:"emergency", tab:"🚨 Emergency AC call", title:"Emergency AC call — 9:47 PM",
+    sub:"The office is closed. The AI answers on the first ring and books the visit.",
+    phone:"Incoming call · RapidFlow", clock:"9:47 PM",
+    messages:[
+      ["caller","Caller","Hi — our AC just stopped working and the house is getting really hot. Can someone come tomorrow?"],
+      ["ai","AI Front Desk","I'm sorry you're dealing with that. I can book a technician for you right now. May I have your name and the address where the AC is?"],
+      ["caller","Caller","Sarah Mitchell, 4218 Barton Springs Road, Austin."],
+      ["ai","AI Front Desk","Thank you, Sarah. Is the system completely off, or is it running but not cooling? And is anyone at home sensitive to heat?"],
+      ["caller","Caller","It's running but blowing warm air. My mother is staying with us, so sooner is better."],
+      ["ai","AI Front Desk","Understood — I'll mark this urgent. I have tomorrow at 8:00 AM or 10:30 AM. Which works better?"],
+      ["caller","Caller","8 AM, please."],
+      ["ai","AI Front Desk","Booked: tomorrow 8:00 AM, AC repair, marked urgent. You'll get a text confirmation now, and the technician will call when he's on the way."],
+      ["sys","","✓ Confirmation text sent · Dispatch notified"]
+    ],
+    owner:[["Customer","Sarah Mitchell"],["Job","AC repair — blowing warm air"],["Urgency","Urgent (elderly parent at home)"],["Address","4218 Barton Springs Rd, Austin"],["Appointment","Tomorrow, 8:00 AM"],["Source","After-hours AI call"]],
+    status:"✅ Job booked while the office was closed — owner notified instantly."
+  },
+  {
+    id:"missed", tab:"💬 Missed-call recovery", title:"Missed call — recovered by text",
+    sub:"A call is missed during a busy morning. The text-back starts within seconds.",
+    phone:"Text conversation · RapidFlow", clock:"10:12 AM",
+    messages:[
+      ["sys","","Missed call · +1 (512) 555-0148 · 10:12 AM"],
+      ["ai","AI Front Desk (text)","Hi, this is RapidFlow Heating & Plumbing — sorry we missed your call. What do you need help with?"],
+      ["caller","Customer","Water heater is leaking from the bottom."],
+      ["ai","AI Front Desk (text)","Thanks for telling us. If you can do so safely, turn off the water valve to the heater. Is water spreading, or is it a slow leak?"],
+      ["caller","Customer","Slow leak, I've put a bucket under it."],
+      ["ai","AI Front Desk (text)","Good. I can book a plumber today at 2:00 PM or 4:30 PM. Which suits you? I'll just need your name and address."],
+      ["caller","Customer","2 PM. James Carter, 1907 South Lamar Blvd."],
+      ["ai","AI Front Desk (text)","Booked for today at 2:00 PM, James. Confirmation is on its way by text."],
+      ["sys","","✓ Appointment created · Dispatch notified"]
+    ],
+    owner:[["Customer","James Carter"],["Job","Water heater leak (slow)"],["Urgency","Same-day"],["Address","1907 South Lamar Blvd, Austin"],["Appointment","Today, 2:00 PM"],["Source","Missed-call text-back"]],
+    status:"✅ A missed call became a booked same-day job instead of a lost lead."
+  },
+  {
+    id:"estimate", tab:"🧾 Estimate follow-up", title:"Estimate follow-up — day 3",
+    sub:"A quote that would normally go cold gets a polite nudge and a booked call.",
+    phone:"Text conversation · RapidFlow", clock:"Day 3",
+    messages:[
+      ["ai","AI Front Desk (text)","Hi Maria, this is RapidFlow following up on your water-heater estimate from Monday. Would you like help with any questions, or shall we reserve an installation slot?"],
+      ["caller","Customer","I'm comparing one more quote. How long would installation take?"],
+      ["ai","AI Front Desk (text)","Typically half a day, and we haul the old unit away. For pricing or financing details, I can book a short call with our owner — would tomorrow at 9:00 AM work?"],
+      ["caller","Customer","Yes, 9 AM works."],
+      ["ai","AI Front Desk (text)","Booked: owner call tomorrow at 9:00 AM. You'll receive a reminder text beforehand."],
+      ["sys","","✓ Follow-up call booked · Pipeline updated"]
+    ],
+    owner:[["Customer","Maria Gonzalez"],["Job","Water-heater replacement estimate"],["Stage","Comparing quotes"],["Next step","Owner call, tomorrow 9:00 AM"],["Source","Automated estimate follow-up"]],
+    status:"✅ A cold estimate is back in the pipeline — with the owner call already booked."
+  }
+];
+
+let current = scenarios[0], timers = [];
+const tabsEl = document.getElementById('tabs');
+scenarios.forEach((s,i)=>{
+  const b=document.createElement('button'); b.className='tab'+(i===0?' active':''); b.textContent=s.tab;
+  b.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); b.classList.add('active'); load(s);};
+  tabsEl.appendChild(b);
+});
+
+function load(s){
+  current=s; timers.forEach(clearTimeout); timers=[];
+  document.getElementById('scenarioTitle').textContent=s.title;
+  document.getElementById('scenarioSub').textContent=s.sub;
+  document.getElementById('phoneTitle').textContent=s.phone;
+  document.getElementById('clock').textContent=s.clock;
+  const tr=document.getElementById('transcript'); tr.innerHTML='';
+  s.messages.forEach(([kind,who,text])=>{
+    const d=document.createElement('div'); d.className='msg '+kind;
+    d.innerHTML=(who?'<div class="who">'+who+'</div>':'')+text;
+    tr.appendChild(d);
+  });
+  document.getElementById('owner').innerHTML=s.owner.map(([k,v])=>'<div class="row"><span>'+k+'</span><b>'+v+'</b></div>').join('');
+  const st=document.getElementById('status'); st.textContent=s.status; st.classList.remove('show');
+}
+function play(){
+  load(current);
+  const msgs=document.querySelectorAll('.msg');
+  msgs.forEach((m,i)=>{ timers.push(setTimeout(()=>m.classList.add('show'), 350+i*950)); });
+  timers.push(setTimeout(()=>document.getElementById('status').classList.add('show'), 350+msgs.length*950));
+}
+document.getElementById('playBtn').onclick=play;
+document.getElementById('resetBtn').onclick=()=>load(current);
+load(current);
+</script>
+</body>
+</html>
