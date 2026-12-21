@@ -3,178 +3,433 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Never-Miss-a-Job AI Front Desk — Demo</title>
+<title>Never-Miss-a-Job AI Front Desk — HVAC &amp; Plumbing Demo</title>
+<meta name="description" content="Interactive demo: AI front desk for HVAC and plumbing companies — 24/7 call answering, missed-call recovery, booking, estimate follow-up, website chat and review requests.">
 <style>
-  :root{--ink:#10233b;--muted:#5b6b7f;--blue:#0b6bcb;--teal:#00a58a;--bg:#eef4fa;--card:#fff;--line:#dbe6f2;--amber:#fff4e0}
-  *{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(160deg,#eaf3fd,#f7fbff 55%,#e9faf5);color:var(--ink)}
-  .wrap{max-width:1120px;margin:0 auto;padding:28px 18px 44px}
-  .badge{display:inline-block;background:#e3f0ff;color:var(--blue);font-weight:700;font-size:13px;padding:7px 12px;border-radius:999px}
-  h1{font-size:clamp(30px,5vw,52px);line-height:1.05;margin:16px 0 10px;letter-spacing:-.02em}
-  h1 span{color:var(--blue)} .sub{font-size:18px;color:var(--muted);max-width:760px;line-height:1.55;margin:0}
-  .note{margin-top:14px;background:var(--amber);border:1px solid #f2d8a7;border-radius:12px;padding:12px 14px;font-size:14px}
-  .tabs{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 16px}
-  .tab{border:1px solid var(--line);background:#fff;padding:12px 16px;border-radius:999px;font-weight:700;cursor:pointer;font-size:15px}
-  .tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  @media(max-width:820px){.grid{grid-template-columns:1fr}}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 12px 34px rgba(16,35,59,.07)}
-  .card h2{margin:0 0 4px;font-size:20px}.card p.small{color:var(--muted);margin:0 0 16px;font-size:14px}
-  .phone{background:#0e1b2c;border-radius:26px;padding:16px;color:#fff;min-height:430px}
-  .phone .top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:12px;margin-bottom:14px}
-  .dot{width:10px;height:10px;border-radius:50%;background:#2ee6a8;display:inline-block;margin-right:7px}
-  .msg{max-width:86%;padding:11px 13px;border-radius:16px;margin:10px 0;line-height:1.45;font-size:15px;opacity:0;transform:translateY(6px);transition:.35s}
-  .msg.show{opacity:1;transform:none}
-  .caller{background:#243a55;margin-right:auto;border-bottom-left-radius:4px}
-  .ai{background:var(--blue);margin-left:auto;border-bottom-right-radius:4px}
-  .sys{background:rgba(255,255,255,.12);margin:12px auto;text-align:center;font-size:13px;max-width:92%}
-  .who{font-size:11px;text-transform:uppercase;letter-spacing:.08em;opacity:.75;margin-bottom:4px;font-weight:800}
-  .row{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
-  .row b{text-align:right}.row span{color:var(--muted)}
-  .status{display:none;margin-top:16px;background:#e9faf5;border:1px solid #b9ecd9;color:#066b57;border-radius:14px;padding:14px;font-weight:700;line-height:1.5}
-  .status.show{display:block}
-  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-  button.primary{background:var(--blue);color:#fff;border:0;padding:13px 20px;border-radius:999px;font-weight:800;font-size:15px;cursor:pointer}
-  button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);padding:13px 18px;border-radius:999px;font-weight:700;cursor:pointer}
-  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
-  @media(max-width:820px){.features{grid-template-columns:1fr}}
-  .feat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}.feat h3{margin:0 0 6px;font-size:16px}.feat p{margin:0;color:var(--muted);line-height:1.5;font-size:14px}
-  footer{margin-top:26px;color:var(--muted);font-size:14px;line-height:1.6}
-  a{color:var(--blue);font-weight:700}
+:root{--ink:#0b1d33;--muted:#5b6b7f;--blue:#0b6bcb;--cyan:#00b4d8;--teal:#00a58a;--bg:#f4f8fc;--card:#fff;--line:#dbe6f2;--amber:#fff4e0;--amberline:#f2d8a7;--green:#e7f8f1;--radius:20px;--shadow:0 16px 40px rgba(11,29,51,.10);--shadow-sm:0 8px 24px rgba(11,29,51,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--blue)}:focus-visible{outline:3px solid rgba(0,180,216,.55);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px}
+nav{position:sticky;top:0;z-index:50;background:rgba(11,29,51,.92);backdrop-filter:blur(10px);color:#fff}
+.nav-in{display:flex;align-items:center;gap:18px;justify-content:space-between;padding:12px 0}
+.logo{font-weight:800;font-size:17px;color:#fff;text-decoration:none;display:flex;gap:9px;align-items:center}
+.logo .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--cyan),var(--teal));display:grid;place-items:center;font-size:16px}
+.nav-links{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.nav-links a{color:#cfe3f7;text-decoration:none;font-size:14px;font-weight:600}
+.nav-links a:hover{color:#fff}
+.nav-cta{background:linear-gradient(135deg,var(--cyan),var(--teal));color:#fff!important;padding:8px 14px;border-radius:999px}
+@media(max-width:760px){.nav-links a:not(.nav-cta){display:none}}
+.hero{background:radial-gradient(900px 480px at 85% -10%,rgba(0,180,216,.35),transparent 60%),radial-gradient(700px 420px at 0% 110%,rgba(0,165,138,.30),transparent 60%),linear-gradient(150deg,#08182c,#0e2a4a 60%,#0b3a5c);color:#fff;padding:64px 0 52px}
+.badge{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);color:#bfe9ff;font-weight:700;font-size:13px;padding:7px 13px;border-radius:999px}
+.pulse{width:8px;height:8px;border-radius:50%;background:#2ee6a8;animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,230,168,.5)}70%{box-shadow:0 0 0 9px rgba(46,230,168,0)}100%{box-shadow:0 0 0 0 rgba(46,230,168,0)}}
+h1{font-size:clamp(34px,5.6vw,58px);line-height:1.04;margin:18px 0 14px;letter-spacing:-.025em;max-width:820px}
+h1 .grad{background:linear-gradient(90deg,#4dd8ff,#2ee6a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:clamp(16px,2vw,19px);color:#c9dcf0;max-width:760px;margin:0}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:15px;padding:13px 20px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:transform .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(135deg,var(--cyan),var(--teal));color:#fff;box-shadow:0 12px 28px rgba(0,180,216,.35)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.30)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-light{background:#fff;color:var(--ink);border-color:var(--line)}
+.note{margin-top:22px;background:rgba(255,244,224,.12);border:1px solid rgba(242,216,167,.45);color:#ffe9bd;border-radius:14px;padding:12px 15px;font-size:14px;max-width:820px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px}
+.stat b{display:block;font-size:28px;letter-spacing:-.02em}
+.stat span{color:#b9d2ea;font-size:13px;font-weight:600}
+section{padding:52px 0 8px}
+.kicker{color:var(--blue);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px}
+h2.sec{font-size:clamp(26px,3.6vw,38px);letter-spacing:-.02em;margin:0 0 10px;line-height:1.12}
+.lead{color:var(--muted);max-width:760px;margin:0 0 24px;font-size:17px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 18px}
+.tab{border:1px solid var(--line);background:#fff;padding:11px 15px;border-radius:999px;font-weight:700;cursor:pointer;font-size:14.5px;color:var(--ink);transition:all .15s ease}
+.tab:hover{border-color:#b9d2ea;transform:translateY(-1px)}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:var(--shadow-sm)}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-sm)}
+.card h3{margin:0 0 4px;font-size:20px;letter-spacing:-.01em}
+.small{color:var(--muted);margin:0 0 14px;font-size:14.5px}
+.phone{background:linear-gradient(170deg,#0e1f38,#0a1729);border-radius:28px;padding:16px;color:#fff;min-height:480px;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.phone .top{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:12px;margin-bottom:14px}
+.who{font-weight:800;font-size:15px}.chan{color:#9fc3e8;font-size:12.5px;font-weight:600}
+.live{display:inline-flex;gap:7px;align-items:center;font-size:12px;font-weight:800;color:#2ee6a8;white-space:nowrap}
+.live i{width:8px;height:8px;border-radius:50%;background:#2ee6a8;display:block;animation:pulse 1.8s infinite}
+#chat{flex:1;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:86%;padding:11px 14px;border-radius:16px;font-size:14.5px;line-height:1.5;animation:pop .35s ease both;white-space:pre-line}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.msg.ai{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);align-self:flex-start;border-bottom-left-radius:5px}
+.msg.customer{background:linear-gradient(135deg,var(--blue),var(--cyan));align-self:flex-end;border-bottom-right-radius:5px}
+.msg.system{background:rgba(46,230,168,.14);border:1px solid rgba(46,230,168,.4);color:#b8f5dd;align-self:center;text-align:center;font-size:13px;font-weight:700;max-width:96%}
+.msg .from{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-bottom:3px}
+.typing{align-self:flex-start;background:rgba(255,255,255,.10);border-radius:16px;border-bottom-left-radius:5px;padding:13px 16px;display:none;gap:5px;margin-top:10px}
+.typing.on{display:flex}
+.typing i{width:7px;height:7px;border-radius:50%;background:#bfe9ff;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1;transform:translateY(-3px)}}
+.placeholder{color:#8fb4d8;font-size:14.5px;text-align:center;margin:auto;padding:30px 10px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.progress{flex:1;min-width:120px;height:8px;background:#e3edf7;border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--teal));border-radius:99px;transition:width .4s ease}
+.dispatch-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap}
+.status-badge{font-size:12.5px;font-weight:800;padding:6px 11px;border-radius:999px;background:#eef3fa;color:var(--muted);border:1px solid var(--line);transition:all .3s ease;text-align:center}
+.status-badge.working{background:var(--amber);color:#8a5a00;border-color:var(--amberline)}
+.status-badge.done{background:var(--green);color:#067a5c;border-color:#b7ecd8}
+.dl{display:grid;grid-template-columns:118px 1fr;margin-top:10px}
+.dl dt{color:var(--muted);font-size:13px;font-weight:700;padding:11px 0;border-bottom:1px solid #eef3fa}
+.dl dd{margin:0;font-weight:700;font-size:14.5px;padding:11px 0;border-bottom:1px solid #eef3fa}
+.urgency-hot{color:#c2410c}.urgency-ok{color:#067a5c}
+.timeline{margin:16px 0 0;padding:0;list-style:none}
+.timeline li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;color:var(--muted);font-size:14px;font-weight:600}
+.timeline .tick{width:21px;height:21px;flex:none;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:11px;color:transparent;background:#fff;transition:all .3s ease;margin-top:1px}
+.timeline li.done{color:var(--ink)}
+.timeline li.done .tick{background:var(--teal);border-color:var(--teal);color:#fff}
+.roi{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:stretch}
+@media(max-width:860px){.roi{grid-template-columns:1fr}}
+.field{margin:18px 0}
+.field label{display:flex;justify-content:space-between;font-weight:700;font-size:15px;margin-bottom:8px;gap:12px}
+.field output{color:var(--blue);font-weight:800}
+input[type=range]{width:100%;accent-color:var(--blue);height:28px;cursor:pointer}
+.roi-out{background:linear-gradient(150deg,#0b2a4a,#0b3a5c);color:#fff;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:center}
+.roi-out .big{font-size:clamp(34px,4.5vw,48px);font-weight:800;letter-spacing:-.025em;line-height:1.05}
+.roi-out .lbl{color:#b9d2ea;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.roi-out hr{border:0;border-top:1px solid rgba(255,255,255,.18);margin:18px 0;width:100%}
+.disclaimer{font-size:13px;color:var(--muted);margin-top:12px}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.feats{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.feats{grid-template-columns:1fr}}
+.feat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow-sm);transition:transform .15s ease}
+.feat:hover{transform:translateY(-3px)}
+.feat .ico{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#e3f0ff,#e7f8f1);display:grid;place-items:center;font-size:21px;margin-bottom:12px}
+.feat h3{margin:0 0 6px;font-size:17px}.feat p{margin:0;color:var(--muted);font-size:14.5px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:20px;font-weight:700;font-size:14px}
+.flow span{background:#fff;border:1px solid var(--line);padding:8px 13px;border-radius:999px}.flow b{color:var(--cyan)}
+.pricing{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+@media(max-width:760px){.pricing{grid-template-columns:1fr}}
+.price-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+.price-card.featured{border:2px solid var(--teal);box-shadow:var(--shadow);position:relative}
+.price-card .tag{position:absolute;top:-13px;left:22px;background:linear-gradient(135deg,var(--cyan),var(--teal));color:#fff;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;letter-spacing:.06em}
+.price{font-size:38px;font-weight:800;letter-spacing:-.025em;margin:8px 0 2px}
+.price small{font-size:16px;color:var(--muted);font-weight:700}
+.price-card ul{margin:14px 0 22px;padding:0;list-style:none;color:var(--muted);font-size:15px}
+.price-card li{padding:5px 0 5px 26px;position:relative}
+.price-card li::before{content:"✓";position:absolute;left:2px;color:var(--teal);font-weight:800}
+.price-card .btn{margin-top:auto;justify-content:center}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
+summary{font-weight:800;cursor:pointer;font-size:16px}
+details p{color:var(--muted);margin:10px 0 2px}
+.final{margin:56px 0 0;background:radial-gradient(700px 340px at 90% -20%,rgba(0,180,216,.4),transparent 60%),linear-gradient(150deg,#08182c,#0b3a5c);color:#fff;border-radius:26px;padding:40px 30px;text-align:center;box-shadow:var(--shadow)}
+.final h2{margin:0 0 10px;font-size:clamp(26px,4vw,38px);letter-spacing:-.02em}
+.final p{color:#c9dcf0;max-width:640px;margin:0 auto}
+.final .cta-row{justify-content:center}
+footer{padding:34px 0 44px;color:var(--muted);font-size:14px;text-align:center}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <span class="badge">Interactive demo · HVAC &amp; plumbing</span>
-  <h1>Never miss a job<br>because <span>nobody answered.</span></h1>
-  <p class="sub">An AI front desk that answers 24/7, qualifies the job, books the visit, recovers missed calls by text, and sends the owner a clean summary — built for busy home-service companies.</p>
-  <div class="note"><strong>Honest demo:</strong> RapidFlow Heating &amp; Plumbing is a fictional demo company. This page simulates the call flow a real deployment would connect to voice, SMS, calendar and CRM. No fake client results are claimed.</div>
-
-  <div class="tabs" id="tabs"></div>
-
-  <div class="grid">
-    <section class="card">
-      <h2 id="scenarioTitle"></h2>
-      <p class="small" id="scenarioSub"></p>
-      <div class="phone">
-        <div class="top"><div><span class="dot"></span><strong id="phoneTitle"></strong></div><div id="clock"></div></div>
-        <div id="transcript"></div>
-      </div>
-      <div class="actions">
-        <button class="primary" id="playBtn">▶ Play this scenario</button>
-        <button class="ghost" id="resetBtn">Reset</button>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>Owner view</h2>
-      <p class="small">What dispatch receives — no voicemail to chase, no details lost.</p>
-      <div id="owner"></div>
-      <div class="status" id="status"></div>
-      <div class="features" style="grid-template-columns:1fr">
-        <div class="feat"><h3>What this proves</h3><p>Call answering, job qualification, urgency handling, appointment booking, missed-call text-back, and owner notification — in one flow.</p></div>
-      </div>
-    </section>
-  </div>
-
-  <div class="features">
-    <div class="feat"><h3>☎️ Answers every call</h3><p>Nights, weekends and peak-season surges — callers reach a helpful voice instead of voicemail.</p></div>
-    <div class="feat"><h3>📅 Books the job</h3><p>Collects name, phone, address, job type and urgency, then offers real available slots.</p></div>
-    <div class="feat"><h3>💬 Recovers missed calls</h3><p>Instant text-back turns a missed call into a conversation — and often into a booked visit.</p></div>
-  </div>
-
-  <footer>
-    Built by <strong>Rutvik Thummar</strong> — AI Front Desk Developer for HVAC &amp; Plumbing.<br>
-    Founding pilot available for the first 3 companies. <a href="https://www.upwork.com/freelancers/~01949c6bbb8f21609c">View Upwork profile</a>
-  </footer>
+<nav aria-label="Main"><div class="wrap nav-in">
+<a class="logo" href="#top"><span class="mark" aria-hidden="true">📞</span>Never-Miss-a-Job</a>
+<div class="nav-links"><a href="#demos">Live demos</a><a href="#roi">ROI calculator</a><a href="#installed">What’s installed</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+<a class="nav-cta" href="https://www.upwork.com/freelancers/~01949c6bbb8f21609c" target="_blank" rel="noopener">Hire on Upwork</a></div>
+</div></nav>
+<header class="hero" id="top"><div class="wrap">
+<span class="badge"><span class="pulse" aria-hidden="true"></span>Interactive demo · HVAC &amp; Plumbing</span>
+<h1>Your phones answered 24/7. <span class="grad">No job lost to voicemail.</span></h1>
+<p class="sub">An AI front desk that answers after-hours calls, texts back missed callers in under a minute, books jobs into your calendar/CRM, follows up estimates and asks happy customers for reviews — with a human always one step away.</p>
+<div class="cta-row">
+<a class="btn btn-primary" href="#demos">▶&nbsp; Play the 5 demos</a>
+<a class="btn btn-ghost" href="https://www.upwork.com/freelancers/~01949c6bbb8f21609c" target="_blank" rel="noopener">Message Rutvik on Upwork</a>
+<a class="btn btn-ghost" href="https://github.com/Rutvik793/home-services-ai-front-desk" target="_blank" rel="noopener">View on GitHub</a>
 </div>
+<p class="note"><strong>Honest demo note:</strong> RapidFlow Heating &amp; Plumbing is a fictional company and every conversation below is a scripted simulation. No client results are claimed. A production install connects this exact flow to voice AI, SMS, your calendar/booking system and CRM.</p>
+<div class="stats" aria-label="System highlights">
+<div class="stat"><b>24/7</b><span>Calls answered, nights &amp; weekends</span></div>
+<div class="stat"><b>&lt;60s</b><span>Missed-call text-back</span></div>
+<div class="stat"><b>5</b><span>Workflows in this demo</span></div>
+<div class="stat"><b>1</b><span>Owner view for every lead</span></div>
+</div>
+</div></header>
+<main class="wrap">
+<section id="demos" aria-labelledby="demos-h">
+<p class="kicker">Playable scenarios</p>
+<h2 class="sec" id="demos-h">Watch a lead become a booked job</h2>
+<p class="lead">Pick a scenario and press play. The left side is what your customer experiences; the right side is what you and dispatch see — updated live as the conversation happens.</p>
+<div class="tabs" role="tablist" aria-label="Demo scenarios" id="tabs"></div>
+<div class="grid">
+<div class="card">
+<h3 id="sc-title">Scenario</h3><p class="small" id="sc-desc"></p>
+<div class="phone" role="region" aria-label="Customer conversation">
+<div class="top"><div><div class="who">RapidFlow Heating &amp; Plumbing</div><div class="chan" id="ph-chan">AI Front Desk</div></div><span class="live"><i aria-hidden="true"></i>AI LIVE</span></div>
+<div id="chat" aria-live="polite"><p class="placeholder">Press ▶ Play scenario to watch this conversation unfold.</p></div>
+<div class="typing" id="typing" aria-hidden="true"><i></i><i></i><i></i></div>
+</div>
+<div class="controls"><button class="btn btn-dark" id="playBtn" type="button">▶ Play scenario</button><div class="progress" aria-hidden="true"><i id="progressBar"></i></div></div>
+</div>
+<div class="card" aria-label="Owner and dispatch view">
+<div class="dispatch-head"><h3>Owner / dispatch view</h3><span class="status-badge" id="statusBadge">Waiting to play</span></div>
+<p class="small">No voicemail to chase. Every lead lands here, qualified and ready.</p>
+<dl class="dl">
+<dt>Customer</dt><dd id="d-customer">—</dd>
+<dt>Job</dt><dd id="d-job">—</dd>
+<dt>Urgency</dt><dd id="d-urgency">—</dd>
+<dt>Appointment</dt><dd id="d-when">—</dd>
+<dt>Address</dt><dd id="d-address">—</dd>
+<dt>Lead source</dt><dd id="d-source">—</dd>
+</dl>
+<ul class="timeline" id="timeline" aria-label="Workflow progress"></ul>
+</div>
+</div>
+</section>
+<section id="roi" aria-labelledby="roi-h" class="reveal">
+<p class="kicker">Do the maths</p>
+<h2 class="sec" id="roi-h">What are missed calls costing you?</h2>
+<p class="lead">Drag the sliders to your numbers. Most owners are surprised — the system only has to recover a job or two a month to pay for itself.</p>
+<div class="roi">
+<div class="card">
+<div class="field"><label for="missed">Missed / unanswered calls per week <output id="missedOut">12</output></label>
+<input type="range" id="missed" min="1" max="60" value="12" step="1"></div>
+<div class="field"><label for="jobValue">Average job value <output id="jobOut">$450</output></label>
+<input type="range" id="jobValue" min="100" max="3000" value="450" step="25"></div>
+<div class="field"><label for="bookRate">Share recovered &amp; booked <output id="rateOut">35%</output></label>
+<input type="range" id="bookRate" min="5" max="80" value="35" step="5"></div>
+<p class="disclaimer">Estimate only: missed calls/week × 4.33 weeks × booking rate × average job value. Your real numbers depend on call volume, job mix and follow-up — we measure actual recovered jobs in your monthly report.</p>
+</div>
+<div class="roi-out" aria-live="polite">
+<div class="lbl">Estimated recovered jobs / month</div><div class="big" id="roiJobs">18</div><hr>
+<div class="lbl">Estimated recovered revenue / month</div><div class="big" id="roiRevenue">$8,184</div>
+<p style="color:#b9d2ea;margin:14px 0 0;font-size:14.5px">Compare that with founding pilot pricing below — then decide with your own numbers, not a sales pitch.</p>
+</div>
+</div>
+</section>
 
+<section id="installed" aria-labelledby="inst-h" class="reveal">
+<p class="kicker">What gets installed</p>
+<h2 class="sec" id="inst-h">One front desk, five revenue workflows</h2>
+<p class="lead">Built around how HVAC and plumbing companies actually operate: your service area, emergency rules, booking system and escalation process are confirmed before anything goes live.</p>
+<div class="feats">
+<div class="feat"><div class="ico" aria-hidden="true">📞</div><h3>AI voice receptionist</h3><p>Overflow and after-hours calls answered in your company’s voice, qualified and booked — or escalated to a human when it matters.</p></div>
+<div class="feat"><div class="ico" aria-hidden="true">💬</div><h3>Missed-call text-back</h3><p>Every missed caller gets a text in under 60 seconds, before they dial the next company on Google.</p></div>
+<div class="feat"><div class="ico" aria-hidden="true">🗓️</div><h3>Calendar &amp; CRM booking</h3><p>Jobs land in your calendar/CRM with customer, address, urgency and lead source. Urgent jobs notify you instantly.</p></div>
+<div class="feat"><div class="ico" aria-hidden="true">🌐</div><h3>Website chat capture</h3><p>Visitors who won’t call can still book. Chat qualifies the job and offers real appointment slots.</p></div>
+<div class="feat"><div class="ico" aria-hidden="true">📄</div><h3>Estimate follow-up</h3><p>Polite, timed follow-ups on open quotes — the cheapest booked jobs you’ll ever get.</p></div>
+<div class="feat"><div class="ico" aria-hidden="true">⭐</div><h3>Review requests</h3><p>Happy customers are asked at the right moment, with a direct link — and a referral prompt after a 5-star review.</p></div>
+</div>
+<div class="flow" aria-label="System flow"><span>Caller</span><b>→</b><span>AI front desk</span><b>→</b><span>Qualification</span><b>→</b><span>Calendar / CRM</span><b>→</b><span>Owner notified</span><b>→</b><span>SMS confirmation</span><b>→</b><span>Follow-up</span><b>→</b><span>Monthly report</span></div>
+</section>
+
+<section aria-labelledby="safe-h" class="reveal">
+<p class="kicker">Safety first</p>
+<h2 class="sec" id="safe-h">The AI knows its limits</h2>
+<p class="lead">A front desk that invents answers is worse than voicemail. This system is designed to capture, qualify and escalate — never to guess.</p>
+<div class="feats">
+<div class="feat"><div class="ico" aria-hidden="true">🚨</div><h3>Emergencies go to humans</h3><p>Gas smells, flooding, no-heat in freezing weather: immediate human escalation with the details already captured.</p></div>
+<div class="feat"><div class="ico" aria-hidden="true">🛑</div><h3>No diagnosis, no unsafe advice</h3><p>The AI never diagnoses faults or talks a customer through repairs. It books a professional — you.</p></div>
+<div class="feat"><div class="ico" aria-hidden="true">✅</div><h3>Consent &amp; opt-out built in</h3><p>SMS follow-up respects consent and opt-outs, and uncertain answers are captured for callback instead of invented.</p></div>
+</div>
+</section>
+
+<section id="pricing" aria-labelledby="price-h" class="reveal">
+<p class="kicker">Founding pilot</p>
+<h2 class="sec" id="price-h">Start controlled, prove it on your calls</h2>
+<p class="lead">A controlled pilot with clear scope, testing and human escalation — priced as a system, not by the hour. Monthly reporting shows calls answered, jobs booked and leads recovered.</p>
+<div class="pricing">
+<div class="price-card featured"><span class="tag">FOUNDING PILOT</span>
+<h3>Founding clients</h3><div class="price">$997 <small>setup</small></div>
+<div style="font-weight:800;color:var(--muted)">+ $497 / month</div>
+<ul><li>AI voice receptionist + missed-call text-back</li><li>Calendar/CRM booking &amp; owner notifications</li><li>Estimate follow-up + review requests</li><li>Emergency rules &amp; human escalation setup</li><li>Monthly recovered-jobs report</li></ul>
+<a class="btn btn-primary" href="https://www.upwork.com/freelancers/~01949c6bbb8f21609c" target="_blank" rel="noopener">Apply for a founding pilot</a></div>
+<div class="price-card">
+<h3>Standard</h3><div class="price">$1,500 <small>setup</small></div>
+<div style="font-weight:800;color:var(--muted)">+ $750 / month</div>
+<ul><li>Everything in Founding</li><li>Website chat lead capture</li><li>Multi-location / multi-crew routing</li><li>Priority tuning &amp; support</li><li>Monthly recovered-jobs report</li></ul>
+<a class="btn btn-light" href="https://www.upwork.com/freelancers/~01949c6bbb8f21609c" target="_blank" rel="noopener">Talk through your setup</a></div>
+</div>
+<p class="disclaimer">Final scope and pricing are confirmed after reviewing your current call process and booking system. If it isn’t a fit, you’ll be told honestly before any work starts.</p>
+</section>
+
+<section id="faq" aria-labelledby="faq-h" class="reveal">
+<p class="kicker">Questions owners ask</p>
+<h2 class="sec" id="faq-h">Before you enquire</h2>
+<details><summary>Will it work with my booking system / CRM?</summary><p>The flow is built to connect to common calendar, CRM and job-management tools via APIs and webhooks. Before building, we confirm your exact stack — if a direct integration isn’t possible, you’ll know upfront, along with the workaround.</p></details>
+<details><summary>What happens on a real emergency call?</summary><p>Emergency keywords and situations trigger immediate human escalation: you or your on-call tech get the caller’s details and the issue right away. The AI captures information; it never gives safety or repair instructions.</p></details>
+<details><summary>Do customers know they’re talking to AI?</summary><p>Yes — the greeting is honest about it, and callers can always ask for a human or a callback. In practice, customers care most that someone answered and their job got booked.</p></details>
+<details><summary>What do you need from me to start?</summary><p>Your service area, services offered, emergency rules, booking system, business hours and who gets urgent notifications. Then we configure, test with real call scenarios together, and only go live when you approve.</p></details>
+<details><summary>Who builds this?</summary><p>Rutvik Thummar, an AI front-desk developer based in Ahmedabad, India, working with clients in the US, Canada and Australia. Background: 2+ years building apps with React Native, JavaScript, REST APIs and Firebase, now focused on voice AI and automation for home services.</p></details>
+</section>
+
+<div class="final reveal">
+<h2>How many jobs went to voicemail this week?</h2>
+<p>Send Rutvik your current call process and booking system on Upwork. You’ll get an honest answer on fit, scope and timeline — before you spend anything.</p>
+<div class="cta-row">
+<a class="btn btn-primary" href="https://www.upwork.com/freelancers/~01949c6bbb8f21609c" target="_blank" rel="noopener">Message on Upwork</a>
+<a class="btn btn-ghost" href="#demos">Replay the demos</a>
+</div>
+</div>
+</main>
+<footer><div class="wrap">
+Never-Miss-a-Job AI Front Desk · Interactive demo by Rutvik Thummar · RapidFlow Heating &amp; Plumbing is fictional; no client results are claimed.<br>
+<a href="https://github.com/Rutvik793/home-services-ai-front-desk" target="_blank" rel="noopener">GitHub repository</a> ·
+<a href="https://www.upwork.com/freelancers/~01949c6bbb8f21609c" target="_blank" rel="noopener">Upwork profile</a> ·
+<a href="https://www.linkedin.com/in/rutvik-thummar-75a617187/" target="_blank" rel="noopener">LinkedIn</a>
+</div></footer>
 <script>
-const scenarios = [
-  {
-    id:"emergency", tab:"🚨 Emergency AC call", title:"Emergency AC call — 9:47 PM",
-    sub:"The office is closed. The AI answers on the first ring and books the visit.",
-    phone:"Incoming call · RapidFlow", clock:"9:47 PM",
-    messages:[
-      ["caller","Caller","Hi — our AC just stopped working and the house is getting really hot. Can someone come tomorrow?"],
-      ["ai","AI Front Desk","I'm sorry you're dealing with that. I can book a technician for you right now. May I have your name and the address where the AC is?"],
-      ["caller","Caller","Sarah Mitchell, 4218 Barton Springs Road, Austin."],
-      ["ai","AI Front Desk","Thank you, Sarah. Is the system completely off, or is it running but not cooling? And is anyone at home sensitive to heat?"],
-      ["caller","Caller","It's running but blowing warm air. My mother is staying with us, so sooner is better."],
-      ["ai","AI Front Desk","Understood — I'll mark this urgent. I have tomorrow at 8:00 AM or 10:30 AM. Which works better?"],
-      ["caller","Caller","8 AM, please."],
-      ["ai","AI Front Desk","Booked: tomorrow 8:00 AM, AC repair, marked urgent. You'll get a text confirmation now, and the technician will call when he's on the way."],
-      ["sys","","✓ Confirmation text sent · Dispatch notified"]
-    ],
-    owner:[["Customer","Sarah Mitchell"],["Job","AC repair — blowing warm air"],["Urgency","Urgent (elderly parent at home)"],["Address","4218 Barton Springs Rd, Austin"],["Appointment","Tomorrow, 8:00 AM"],["Source","After-hours AI call"]],
-    status:"✅ Job booked while the office was closed — owner notified instantly."
-  },
-  {
-    id:"missed", tab:"💬 Missed-call recovery", title:"Missed call — recovered by text",
-    sub:"A call is missed during a busy morning. The text-back starts within seconds.",
-    phone:"Text conversation · RapidFlow", clock:"10:12 AM",
-    messages:[
-      ["sys","","Missed call · +1 (512) 555-0148 · 10:12 AM"],
-      ["ai","AI Front Desk (text)","Hi, this is RapidFlow Heating & Plumbing — sorry we missed your call. What do you need help with?"],
-      ["caller","Customer","Water heater is leaking from the bottom."],
-      ["ai","AI Front Desk (text)","Thanks for telling us. If you can do so safely, turn off the water valve to the heater. Is water spreading, or is it a slow leak?"],
-      ["caller","Customer","Slow leak, I've put a bucket under it."],
-      ["ai","AI Front Desk (text)","Good. I can book a plumber today at 2:00 PM or 4:30 PM. Which suits you? I'll just need your name and address."],
-      ["caller","Customer","2 PM. James Carter, 1907 South Lamar Blvd."],
-      ["ai","AI Front Desk (text)","Booked for today at 2:00 PM, James. Confirmation is on its way by text."],
-      ["sys","","✓ Appointment created · Dispatch notified"]
-    ],
-    owner:[["Customer","James Carter"],["Job","Water heater leak (slow)"],["Urgency","Same-day"],["Address","1907 South Lamar Blvd, Austin"],["Appointment","Today, 2:00 PM"],["Source","Missed-call text-back"]],
-    status:"✅ A missed call became a booked same-day job instead of a lost lead."
-  },
-  {
-    id:"estimate", tab:"🧾 Estimate follow-up", title:"Estimate follow-up — day 3",
-    sub:"A quote that would normally go cold gets a polite nudge and a booked call.",
-    phone:"Text conversation · RapidFlow", clock:"Day 3",
-    messages:[
-      ["ai","AI Front Desk (text)","Hi Maria, this is RapidFlow following up on your water-heater estimate from Monday. Would you like help with any questions, or shall we reserve an installation slot?"],
-      ["caller","Customer","I'm comparing one more quote. How long would installation take?"],
-      ["ai","AI Front Desk (text)","Typically half a day, and we haul the old unit away. For pricing or financing details, I can book a short call with our owner — would tomorrow at 9:00 AM work?"],
-      ["caller","Customer","Yes, 9 AM works."],
-      ["ai","AI Front Desk (text)","Booked: owner call tomorrow at 9:00 AM. You'll receive a reminder text beforehand."],
-      ["sys","","✓ Follow-up call booked · Pipeline updated"]
-    ],
-    owner:[["Customer","Maria Gonzalez"],["Job","Water-heater replacement estimate"],["Stage","Comparing quotes"],["Next step","Owner call, tomorrow 9:00 AM"],["Source","Automated estimate follow-up"]],
-    status:"✅ A cold estimate is back in the pipeline — with the owner call already booked."
-  }
+"use strict";
+const SCENARIOS=[
+{id:"emergency",icon:"🚨",tab:"Emergency AC call",
+title:"1 · After-hours emergency AC call — booked",
+desc:"11:42 pm. The office is closed, the house is 86°F, and a competitor’s voicemail would have lost this job.",
+channel:"Inbound call · 11:42 pm · AI voice receptionist",
+dispatch:{customer:"Sarah Mitchell",job:"AC not cooling — emergency visit",urgency:"High — no cooling, baby at home",urgencyClass:"urgency-hot",when:"Tomorrow · 8:00–10:00 am",address:"1428 Elm Street",source:"After-hours call"},
+steps:["Call answered in 2 rings","Job qualified","Urgency flagged","Appointment booked","Owner notified + SMS sent"],
+messages:[
+{from:"system",text:"📞 Incoming call · 11:42 pm · answered by AI front desk"},
+{from:"ai",text:"Thanks for calling RapidFlow Heating & Plumbing. I’m the AI front desk — I can book you in right now. What’s going on tonight?"},
+{from:"customer",text:"Our AC stopped cooling and it’s 86 degrees in the house. We have a baby here, it’s really uncomfortable."},
+{from:"ai",text:"I’m sorry you’re dealing with that — let’s get a tech out fast. Is the system running but blowing warm air, or completely off?"},
+{from:"customer",text:"Running, but warm air. We changed the filter last month."},
+{from:"ai",text:"Got it. I have an emergency slot tomorrow between 8 and 10 am. Can I book that for you, Sarah? I’ll need the address."},
+{from:"customer",text:"Yes please. 1428 Elm Street."},
+{from:"ai",text:"Booked ✅ Tomorrow 8–10 am at 1428 Elm Street. You’ll get a text confirmation now, and the on-call owner has been notified because of the baby at home. Anything else tonight?"},
+{from:"system",text:"✅ Booked · Owner notified · SMS confirmation sent"}],
+finalBadge:"✅ Emergency job booked"},
+{id:"missed",icon:"💬",tab:"Missed-call recovery",
+title:"2 · Missed call recovered by text — same-day plumbing job",
+desc:"Your techs are on jobs, the phone rings out. Sixty seconds later, the caller is in a text conversation instead of dialling your competitor.",
+channel:"Missed call → SMS text-back · under 60 seconds",
+dispatch:{customer:"David Chen",job:"Kitchen sink leak — same-day repair",urgency:"Medium — active drip, contained",urgencyClass:"",when:"Today · 2:00–4:00 pm",address:"77 Harbor View Ave",source:"Missed-call SMS"},
+steps:["Missed call detected","Text-back sent <60s","Problem qualified by SMS","Slot offered & accepted","Dispatch updated"],
+messages:[
+{from:"system",text:"📵 Missed call · 10:07 am · crew on jobs"},
+{from:"ai",text:"Hi, this is RapidFlow Heating & Plumbing — sorry we missed your call! How can we help today? Reply here and we’ll get you booked."},
+{from:"customer",text:"Kitchen sink is leaking under the cabinet. There’s a drip from the pipe."},
+{from:"ai",text:"Thanks, David. Is water pooling, or a slow drip you can catch with a bucket for now?"},
+{from:"customer",text:"Slow drip, bucket is under it."},
+{from:"ai",text:"Perfect — that’s a same-day fix. I can send a plumber today between 2 and 4 pm. Does that work? What’s the address?"},
+{from:"customer",text:"Yes. 77 Harbor View Ave."},
+{from:"ai",text:"You’re booked ✅ Today 2–4 pm, 77 Harbor View Ave. Your plumber’s name and a tracking text will arrive before arrival."},
+{from:"system",text:"✅ Recovered lead · Same-day job booked"}],
+finalBadge:"✅ Missed call → booked job"},
+{id:"estimate",icon:"📄",tab:"Estimate follow-up",
+title:"3 · Estimate follow-up, day 3 — cold quote revived",
+desc:"A $6,800 system-replacement quote went quiet. Polite, timed follow-up brings it back without your team chasing.",
+channel:"Automated SMS follow-up · Day 3 after estimate",
+dispatch:{customer:"Maria Gonzalez",job:"AC system replacement — $6,800 estimate",urgency:"Sales follow-up — decision pending",urgencyClass:"",when:"Owner call · Tomorrow 9:30 am",address:"On file from estimate visit",source:"Estimate follow-up"},
+steps:["Estimate sent Day 0","Day-3 follow-up sent","Objection surfaced","Financing info shared","Owner call booked"],
+messages:[
+{from:"system",text:"📄 Estimate sent · $6,800 system replacement · no reply for 3 days"},
+{from:"ai",text:"Hi Maria, it’s RapidFlow following up on your AC replacement estimate from Tuesday. Any questions I can answer, or would a quick call with the owner help?"},
+{from:"customer",text:"Honestly the price was higher than we expected. We’re still thinking."},
+{from:"ai",text:"Completely understandable — it’s a big decision. Two things that help most customers: the estimate includes the 10-year parts warranty, and financing starts around $119/month. Want me to have the owner walk through options with you, no pressure?"},
+{from:"customer",text:"Okay, a short call tomorrow morning would help."},
+{from:"ai",text:"Done ✅ The owner will call tomorrow at 9:30 am. I’ve noted financing and warranty as your main questions so you don’t have to repeat yourself."},
+{from:"system",text:"✅ Cold estimate revived · Owner call booked"}],
+finalBadge:"✅ Estimate back in pipeline"},
+{id:"chat",icon:"🌐",tab:"Website chat lead",
+title:"4 · Website chat lead — maintenance visit booked",
+desc:"Not everyone calls. A visitor browsing at lunch books a tune-up through chat in under two minutes.",
+channel:"Website chat · 12:18 pm · lead capture",
+dispatch:{customer:"James O’Neill",job:"AC tune-up / maintenance visit",urgency:"Low — planned maintenance",urgencyClass:"urgency-ok",when:"Saturday · 10:00 am",address:"Collected at booking",source:"Website chat"},
+steps:["Visitor opens chat","Need identified","Real slots offered","Contact details captured","Visit booked + reminder set"],
+messages:[
+{from:"customer",text:"Hi, how much is an AC tune-up? Ours hasn’t been serviced in 2 years."},
+{from:"ai",text:"Hi James! A full tune-up is $89 this month, including coil check, drain flush and safety inspection. Want me to check Saturday availability?"},
+{from:"customer",text:"Saturday would be great, morning if possible."},
+{from:"ai",text:"I have Saturday 10:00 am open. Shall I hold it? I’ll just need your mobile number for the confirmation text."},
+{from:"customer",text:"Yes please — 555-014-2280."},
+{from:"ai",text:"Held and booked ✅ Saturday 10:00 am tune-up. Confirmation text is on its way, and we’ll remind you Friday evening. Anything else?"},
+{from:"system",text:"✅ Website visitor → booked maintenance visit"}],
+finalBadge:"✅ Chat lead booked"},
+{id:"review",icon:"⭐",tab:"Review request",
+title:"5 · Review request — 5 stars and a referral",
+desc:"The job’s done and the customer is happy. The ask goes out at exactly the right moment — automatically.",
+channel:"Post-job SMS · 2 hours after completion",
+dispatch:{customer:"Priya Nair",job:"Water heater repair — completed",urgency:"Complete — review received",urgencyClass:"urgency-ok",when:"Job closed · review live",address:"On file",source:"Review automation"},
+steps:["Job marked complete","Review request sent","5-star review posted","Thank-you sent","Referral prompt delivered"],
+messages:[
+{from:"system",text:"🔧 Job completed · water heater repair · tech checked out"},
+{from:"ai",text:"Hi Priya, thanks for choosing RapidFlow today! How did we do? If you have 30 seconds, a Google review helps neighbours find us: [review link]"},
+{from:"customer",text:"Done — 5 stars! Your tech was great, explained everything."},
+{from:"ai",text:"That means the world to our small team, thank you ⭐ If a neighbour ever needs a plumber, send them our way — they’ll get $25 off their first visit, and so will you."},
+{from:"customer",text:"Will do, my sister actually needs someone next week."},
+{from:"system",text:"⭐ 5-star review live · Referral prompt delivered"}],
+finalBadge:"⭐ 5-star review + referral"}
 ];
-
-let current = scenarios[0], timers = [];
-const tabsEl = document.getElementById('tabs');
-scenarios.forEach((s,i)=>{
-  const b=document.createElement('button'); b.className='tab'+(i===0?' active':''); b.textContent=s.tab;
-  b.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); b.classList.add('active'); load(s);};
-  tabsEl.appendChild(b);
-});
-
-function load(s){
-  current=s; timers.forEach(clearTimeout); timers=[];
-  document.getElementById('scenarioTitle').textContent=s.title;
-  document.getElementById('scenarioSub').textContent=s.sub;
-  document.getElementById('phoneTitle').textContent=s.phone;
-  document.getElementById('clock').textContent=s.clock;
-  const tr=document.getElementById('transcript'); tr.innerHTML='';
-  s.messages.forEach(([kind,who,text])=>{
-    const d=document.createElement('div'); d.className='msg '+kind;
-    d.innerHTML=(who?'<div class="who">'+who+'</div>':'')+text;
-    tr.appendChild(d);
-  });
-  document.getElementById('owner').innerHTML=s.owner.map(([k,v])=>'<div class="row"><span>'+k+'</span><b>'+v+'</b></div>').join('');
-  const st=document.getElementById('status'); st.textContent=s.status; st.classList.remove('show');
-}
-function play(){
-  load(current);
-  const msgs=document.querySelectorAll('.msg');
-  msgs.forEach((m,i)=>{ timers.push(setTimeout(()=>m.classList.add('show'), 350+i*950)); });
-  timers.push(setTimeout(()=>document.getElementById('status').classList.add('show'), 350+msgs.length*950));
-}
-document.getElementById('playBtn').onclick=play;
-document.getElementById('resetBtn').onclick=()=>load(current);
-load(current);
+const tabsEl=document.getElementById("tabs"),chatEl=document.getElementById("chat"),typingEl=document.getElementById("typing");
+const playBtn=document.getElementById("playBtn"),progressBar=document.getElementById("progressBar"),badge=document.getElementById("statusBadge");
+let current=0,timers=[],playing=false;
+function clearTimers(){timers.forEach(clearTimeout);timers=[];playing=false;typingEl.classList.remove("on");}
+function setDispatch(sc,show){const d=sc.dispatch;
+document.getElementById("d-customer").textContent=show?d.customer:"—";
+document.getElementById("d-job").textContent=show?d.job:"—";
+const u=document.getElementById("d-urgency");u.textContent=show?d.urgency:"—";u.className=show?d.urgencyClass:"";
+document.getElementById("d-when").textContent=show?d.when:"—";
+document.getElementById("d-address").textContent=show?d.address:"—";
+document.getElementById("d-source").textContent=show?d.source:"—";}
+function buildTimeline(sc){const tl=document.getElementById("timeline");tl.innerHTML="";
+sc.steps.forEach(s=>{const li=document.createElement("li");
+li.innerHTML='<span class="tick" aria-hidden="true">✓</span><span></span>';
+li.lastElementChild.textContent=s;tl.appendChild(li);});}
+function selectScenario(i,focus){clearTimers();current=i;const sc=SCENARIOS[i];
+document.querySelectorAll(".tab").forEach((t,j)=>{t.setAttribute("aria-selected",j===i?"true":"false");t.tabIndex=j===i?0:-1;});
+document.getElementById("sc-title").textContent=sc.title;
+document.getElementById("sc-desc").textContent=sc.desc;
+document.getElementById("ph-chan").textContent=sc.channel;
+chatEl.innerHTML='<p class="placeholder">Press ▶ Play scenario to watch this conversation unfold.</p>';
+progressBar.style.width="0%";badge.textContent="Waiting to play";badge.className="status-badge";
+playBtn.textContent="▶ Play scenario";setDispatch(sc,false);buildTimeline(sc);
+if(focus)document.querySelectorAll(".tab")[i].focus();}
+SCENARIOS.forEach((sc,i)=>{const b=document.createElement("button");
+b.className="tab";b.type="button";b.setAttribute("role","tab");b.id="tab-"+sc.id;
+b.textContent=sc.icon+" "+sc.tab;
+b.addEventListener("click",()=>selectScenario(i,false));
+b.addEventListener("keydown",e=>{
+if(e.key==="ArrowRight")selectScenario((i+1)%SCENARIOS.length,true);
+if(e.key==="ArrowLeft")selectScenario((i-1+SCENARIOS.length)%SCENARIOS.length,true);});
+tabsEl.appendChild(b);});
+function addMessage(m){const ph=chatEl.querySelector(".placeholder");if(ph)ph.remove();
+const div=document.createElement("div");div.className="msg "+m.from;
+if(m.from!=="system"){const from=document.createElement("span");from.className="from";
+from.textContent=m.from==="ai"?"AI Front Desk":"Customer";div.appendChild(from);}
+div.appendChild(document.createTextNode(m.text));chatEl.appendChild(div);
+div.scrollIntoView({behavior:"smooth",block:"nearest"});}
+function play(){const sc=SCENARIOS[current];clearTimers();playing=true;
+chatEl.innerHTML="";buildTimeline(sc);setDispatch(sc,false);
+badge.textContent="● Live — in progress";badge.className="status-badge working";
+playBtn.textContent="↻ Replay scenario";
+const total=sc.messages.length;let delay=350;
+sc.messages.forEach((m,idx)=>{
+const typingTime=(m.from==="ai")?750:250;
+timers.push(setTimeout(()=>{if(m.from==="ai")typingEl.classList.add("on");},delay));
+delay+=typingTime;
+timers.push(setTimeout(()=>{typingEl.classList.remove("on");addMessage(m);
+progressBar.style.width=Math.round(((idx+1)/total)*100)+"%";
+const stepIdx=Math.min(sc.steps.length-1,Math.floor((idx+1)/total*sc.steps.length));
+document.querySelectorAll("#timeline li").forEach((li,j)=>li.classList.toggle("done",j<=stepIdx));
+if(idx>=1)setDispatch(sc,true);
+if(idx===total-1){document.querySelectorAll("#timeline li").forEach(li=>li.classList.add("done"));
+badge.textContent=sc.finalBadge;badge.className="status-badge done";playing=false;}
+},delay));
+delay+=1050;});}
+playBtn.addEventListener("click",play);
+selectScenario(0,false);
+const missed=document.getElementById("missed"),jobValue=document.getElementById("jobValue"),bookRate=document.getElementById("bookRate");
+function fmt(n){return n.toLocaleString("en-US");}
+function calcROI(){const m=+missed.value,v=+jobValue.value,r=+bookRate.value;
+document.getElementById("missedOut").textContent=m;
+document.getElementById("jobOut").textContent="$"+fmt(v);
+document.getElementById("rateOut").textContent=r+"%";
+const jobs=m*4.33*(r/100);
+document.getElementById("roiJobs").textContent=jobs<10?jobs.toFixed(1):String(Math.round(jobs));
+document.getElementById("roiRevenue").textContent="$"+fmt(Math.round(jobs*v));}
+[missed,jobValue,bookRate].forEach(el=>el.addEventListener("input",calcROI));
+calcROI();
+const io=("IntersectionObserver" in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12}):null;
+document.querySelectorAll(".reveal").forEach(el=>{if(io)io.observe(el);else el.classList.add("in");});
 </script>
 </body>
 </html>
